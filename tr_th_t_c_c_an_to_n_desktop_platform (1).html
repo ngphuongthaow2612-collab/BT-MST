@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trọ Thật – Cọc An Toàn | Nền tảng Thuê trọ Minh bạch dành cho Sinh viên</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#1E3A8A',
+            },
+            brand: {
+              600: '#2563EB',
+              700: '#1D4ED8',
+            },
+            verified: {
+              600: '#059669',
+              50: '#ECFDF5',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-view {
+      animation: fadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.85); }
+    }
+    .rec-indicator {
+      animation: pulseDot 1.3s infinite ease-in-out;
+    }
+
+    /* Thanh trượt ngân sách tùy chỉnh */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #E2E8F0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #2563EB;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+      margin-top: -6px;
+    }
+
+    /* Văn bản hợp đồng dạng trang giấy sang trọng */
+    .contract-paper {
+      background: linear-gradient(to bottom, #FFFFFF 0%, #FDFEFE 100%);
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP NAVIGATION BAR CỐ ĐỊNH (DESKTOP SAAS HEADER)                   -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Hàng trên: Logo + Thanh 5 bước + Công cụ vai trò -->
+      <div class="h-18 py-3 flex items-center justify-between gap-4">
+        <!-- Logo Thương hiệu -->
+        <button onclick="goToStep(1)" class="flex items-center gap-3 text-left group shrink-0">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-900 via-navy-700 to-brand-600 text-white flex items-center justify-center shadow-md shadow-blue-900/15 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5"></path>
+              <path d="M5 9.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+              <path d="M9 13.5l2 2 4-4" stroke="#34D399"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-xl tracking-tight text-navy-900">Trọ Thật</span>
+              <span class="bg-blue-600 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full tracking-wide">Cọc An Toàn</span>
+            </div>
+            <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Giải pháp thuê trọ minh bạch dành cho sinh viên</p>
+          </div>
+        </button>
+
+        <!-- Thanh điều hướng 5 bước (Hiển thị trên màn hình lớn) -->
+        <nav aria-label="Quy trình 5 bước" class="hidden xl:flex items-center bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/70 gap-1" id="desktopStepper">
+          <!-- Render bằng JS -->
+        </nav>
+
+        <!-- Nhóm nút chức năng bên phải -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Nút mở nhanh Cẩm nang 5 bước tự vệ -->
+          <button onclick="openSafetyHandbookModal()"
+            class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/90 text-xs font-bold transition">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
+            <span>5 bước tự vệ</span>
+          </button>
+
+          <!-- Chuyển đổi vai trò Sinh viên / Chủ trọ -->
+          <div class="bg-slate-100 p-1 rounded-xl border border-slate-200 flex items-center text-xs font-bold">
+            <button id="navRoleStudent" onclick="setRole('student')"
+              class="px-3 py-1.5 rounded-lg bg-navy-900 text-white shadow-xs transition flex items-center gap-1.5">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+              <span>Sinh viên</span>
+            </button>
+            <button id="navRoleLandlord" onclick="setRole('landlord')"
+              class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition flex items-center gap-1.5">
+              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+              <span>Chủ trọ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh 5 bước rút gọn cho màn hình dưới xl -->
+      <div class="xl:hidden pb-2.5 overflow-x-auto">
+        <div class="flex items-center gap-1.5 min-w-max" id="tabletStepper">
+          <!-- Render bằng JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. VÙNG NỘI DUNG CHÍNH TOÀN MÀN HÌNH (DESKTOP CONTAINER)              -->
+  <!-- ===================================================================== -->
+  <main id="appContainer" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Nội dung từng bước được render động tại đây -->
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. FOOTER CHUYÊN NGHIỆP                                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-slate-200/80 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="font-semibold text-slate-700">Trọ Thật – Cọc An Toàn</span>
+        <span>•</span>
+        <span>Hệ thống kiểm chứng phòng trọ chính chủ & bảo vệ hợp đồng thuê trọ sinh viên</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-medium">
+        <button onclick="openSafetyHandbookModal()" class="hover:text-blue-600 transition">Cẩm nang chống mất cọc</button>
+        <button onclick="resetAll()" class="hover:text-blue-600 transition flex items-center gap-1">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Đặt lại dữ liệu mẫu</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 4. HỆ THỐNG MODAL & THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)                -->
+  <!-- ===================================================================== -->
+  <div id="globalModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="globalModalBox" class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-view">
+      <!-- Render động -->
+    </div>
+  </div>
+
+  <div id="toastBanner" class="pointer-events-none fixed bottom-6 right-6 z-50 transition-all duration-300 opacity-0 translate-y-4">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span class="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+      </span>
+      <span id="toastMessage">Thao tác thành công</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU PHÒNG TRỌ & TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    const STEPS_META = [
+      { id: 1, short: "1. Đăng nhập & Xác thực", full: "1. Đăng nhập & Xác thực" },
+      { id: 2, short: "2. Tìm kiếm & Lọc phòng", full: "2. Tìm kiếm & Lọc phòng" },
+      { id: 3, short: "3. Chi tiết & Khóa giá", full: "3. Chi tiết phòng & Khóa giá" },
+      { id: 4, short: "4. Hợp đồng thuê trọ", full: "4. Hợp đồng thuê trọ" },
+      { id: 5, short: "5. Nghiệm thu bàn giao", full: "5. Nghiệm thu bàn giao" }
+    ];
+
+    const ROOMS_DB = [
+      {
+        id: 1,
+        title: "Phòng trọ khép kín 25m² có ban công thoáng sáng",
+        campus: "ĐH Kinh tế Quốc dân (NEU)",
+        district: "Hai Bà Trưng, Hà Nội",
+        address: "Số 18 Ngõ 121 Lê Thanh Nghị, P. Đồng Tâm, Q. Hai Bà Trưng, Hà Nội",
+        distance: "Cách cổng ĐH Kinh tế Quốc dân 450m",
+        area: 25,
+        rent: 2500000,
+        elecRate: 3500,
+        waterRate: 25000,
+        internet: 100000,
+        parking: 100000,
+        cleaning: 50000,
+        otherFee: 0,
+        landlordName: "Nguyễn Văn Hùng",
+        landlordPhone: "0912 345 678",
+        cccdCode: "001078******",
+        ownershipDoc: "Sổ hồng số CH-88412 (Đã đối chiếu bản gốc)",
+        gps: "21.0028° N, 105.8465° E",
+        recordedAt: "02/12/2026 • 09:15:22",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
+        tags: ["Khép kín", "Ban công", "Khóa vân tay", "Giờ tự do"],
+        timeline: [
+          { time: "00:00", desc: "Mặt ngõ 121 Lê Thanh Nghị rộng 4m, cách mặt đường lớn 50m" },
+          { time: "00:14", desc: "Khu để xe tầng 1 rộng rãi, hệ thống camera 24/7 & khóa vân tay" },
+          { time: "00:28", desc: "Toàn cảnh phòng 25m²: giường gỗ, tủ 3 cánh, điều hòa Inverter, cửa sổ lớn" },
+          { time: "00:42", desc: "Khu vệ sinh khép kín sạch sẽ, bình nóng lạnh Ariston 20L" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Phòng trọ Studio 22m² Full đồ cơ bản, an ninh 2 lớp",
+        campus: "HV Công nghệ BCVT (PTIT)",
+        district: "Hà Đông, Hà Nội",
+        address: "Số 15 Ngõ 6 Ao Sen, P. Mộ Lao, Q. Hà Đông, Hà Nội",
+        distance: "Đi bộ 3 phút tới cổng PTIT & ĐH Kiến trúc",
+        area: 22,
+        rent: 2200000,
+        elecRate: 3500,
+        waterRate: 25000,
+        internet: 80000,
+        parking: 70000,
+        cleaning: 50000,
+        otherFee: 0,
+        landlordName: "Lê Minh Tuấn",
+        landlordPhone: "0904 776 512",
+        cccdCode: "034082******",
+        ownershipDoc: "Sổ đỏ số HD-55310 (Chính chủ đứng tên)",
+        gps: "20.9806° N, 105.7879° E",
+        recordedAt: "02/12/2026 • 08:30:11",
+        image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1000&q=80",
+        tags: ["Gần trường", "Kệ bếp riêng", "Sân phơi rộng"],
+        timeline: [
+          { time: "00:00", desc: "Đầu ngõ Ao Sen sầm uất, đầy đủ quán ăn sinh viên" },
+          { time: "00:12", desc: "Cổng sắt 2 lớp bảo mật, có chỗ để xe đạp điện miễn phí" },
+          { time: "00:25", desc: "Không gian phòng 22m² vuông vắn, sơn mới 100%" },
+          { time: "00:39", desc: "Khu bếp nấu ăn riêng & nhà vệ sinh khép kín" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Phòng trọ 20m² yên tĩnh, cách Bách Khoa 300m",
+        campus: "ĐH Bách Khoa Hà Nội (HUST)",
+        district: "Hai Bà Trưng, Hà Nội",
+        address: "Số 42 Ngõ Tự Do, P. Đồng Tâm, Q. Hai Bà Trưng, Hà Nội",
+        distance: "Cách cổng Trần Đại Nghĩa – ĐH Bách Khoa 300m",
+        area: 20,
+        rent: 2700000,
+        elecRate: 3500,
+        waterRate: 25000,
+        internet: 100000,
+        parking: 100000,
+        cleaning: 50000,
+        otherFee: 0,
+        landlordName: "Trần Thị Mai Lan",
+        landlordPhone: "0988 221 904",
+        cccdCode: "001180******",
+        ownershipDoc: "Sổ đỏ số BD-19204 (Đã xác thực)",
+        gps: "21.0004° N, 105.8441° E",
+        recordedAt: "01/12/2026 • 16:40:08",
+        image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80",
+        tags: ["Yên tĩnh", "Full nội thất", "Camera 24/7"],
+        timeline: [
+          { time: "00:00", desc: "Ngõ Tự Do thông sang Trần Đại Nghĩa và Lê Thanh Nghị" },
+          { time: "00:15", desc: "Hành lang lát gạch men sạch sẽ, có máy giặt chung" },
+          { time: "00:29", desc: "Phòng 20m² đầy đủ giường, tủ, bàn học" },
+          { time: "00:41", desc: "Nhà vệ sinh thiết bị mới" }
+        ]
+      },
+      {
+        id: 4,
+        title: "Căn hộ dịch vụ mini 28m² có thang máy & ban công",
+        campus: "Khu vực Cầu Giấy (ĐHQGHN / Báo chí)",
+        district: "Cầu Giấy, Hà Nội",
+        address: "Số 29 Ngõ 165 Xuân Thủy, P. Dịch Vọng Hậu, Q. Cầu Giấy, Hà Nội",
+        distance: "Cách ĐH Quốc gia Hà Nội 400m",
+        area: 28,
+        rent: 3100000,
+        elecRate: 3800,
+        waterRate: 28000,
+        internet: 100000,
+        parking: 120000,
+        cleaning: 80000,
+        otherFee: 0,
+        landlordName: "Phạm Quốc Bảo",
+        landlordPhone: "0936 519 882",
+        cccdCode: "036075******",
+        ownershipDoc: "Sổ hồng số CG-77109 (Chính chủ)",
+        gps: "21.0368° N, 105.7826° E",
+        recordedAt: "30/11/2026 • 14:12:45",
+        image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1000&q=80",
+        tags: ["Thang máy", "PCCC đạt chuẩn", "Ban công riêng"],
+        timeline: [
+          { time: "00:00", desc: "Ngõ 165 Xuân Thủy rộng rãi, ô tô đỗ cửa" },
+          { time: "00:16", desc: "Sảnh thang máy & hệ thống báo cháy tự động từng tầng" },
+          { time: "00:30", desc: "Phòng 28m² nội thất gỗ sáng màu, nhiều ánh sáng" },
+          { time: "00:45", desc: "Ban công riêng thoáng mát" }
+        ]
+      }
+    ];
+
+    const DEFAULT_HANDOVER_ASSETS = [
+      { id: "ac", name: "Điều hòa", desc: "Inverter 9000BTU + Điều khiển", icon: "air-vent", status: "Hoạt động tốt" },
+      { id: "fridge", name: "Tủ lạnh", desc: "Ngăn đá trên 120L", icon: "refrigerator", status: "Hoạt động tốt" },
+      { id: "wardrobe", name: "Tủ quần áo", desc: "Tủ gỗ công nghiệp 3 cánh", icon: "door-closed", status: "Mới" },
+      { id: "bed", name: "Giường", desc: "Giường gỗ 1m6 x 2m + đệm", icon: "bed-double", status: "Hoạt động tốt" },
+      { id: "heater", name: "Bình nóng lạnh", desc: "Ariston 20L + van chống giật", icon: "flame", status: "Trầy xước sẵn" },
+      { id: "other", name: "Hạng mục khác", desc: "Khóa cửa, vòi sen, công tơ điện", icon: "wrench", status: "Hoạt động tốt" }
+    ];
+
+    let state = {
+      step: 1,
+      role: "student", // 'student' | 'landlord'
+      // Bước 1
+      accountEmail: "minhanh.sv@neu.edu.vn",
+      accountPass: "••••••••••••",
+      showPass: false,
+      // Bước 2
+      campusFilter: "all",
+      maxBudget: 3600000,
+      peopleCount: 1,
+      bikeCount: 1,
+      searchKeyword: "",
+      onlyFavorites: false,
+      favorites: [1],
+      // Bước 3
+      selectedRoomId: 1,
+      mediaTab: "video", // 'video' | 'photo'
+      visitDate: "2026-12-03",
+      visitSlot: "09:30 Sáng",
+      priceLocked: false,
+      lockedRecord: null,
+      // Bước 4
+      tenantName: "Nguyễn Minh Anh",
+      tenantCCCD: "001305012894",
+      contractSigned: false,
+      signedTimestamp: "",
+      // Bước 5
+      assets: JSON.parse(JSON.stringify(DEFAULT_HANDOVER_ASSETS)),
+      handoverNote: "Tường phòng sơn trắng sạch sẽ, không ẩm mốc. Vỏ ngoài bình nóng lạnh có một vết xước nhẹ bên hông trái đã chụp lưu chứng trước khi nhận phòng.",
+      photos: [
+        {
+          id: 101,
+          caption: "Hiện trạng giường ngủ, tủ quần áo & cửa sổ ban công",
+          timestamp: "02/12/2026 • 10:15:08",
+          gps: "21.0028° N, 105.8465° E",
+          url: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          id: 102,
+          caption: "Góc chụp vết xước nhẹ vỏ bình nóng lạnh (đối chiếu lúc trả phòng)",
+          timestamp: "02/12/2026 • 10:16:41",
+          gps: "21.0028° N, 105.8465° E",
+          url: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80"
+        }
+      ],
+      handoverCompleted: false
+    };
+
+    // =========================================================================
+    // HÀM TÍNH TOÁN & TIỆN ÍCH
+    // =========================================================================
+    function formatCurrency(amount) {
+      return amount.toLocaleString("vi-VN") + "đ";
+    }
+
+    function getCurrentRoom() {
+      return ROOMS_DB.find(r => r.id === state.selectedRoomId) || ROOMS_DB[0];
+    }
+
+    // Tự động tính Tổng chi phí thực tế/tháng dựa theo số người ở & số xe máy
+    // Với phòng 1 (2.500.000đ), 1 người, 1 xe => ~2.850.000đ/tháng
+    function computeAllInMonthlyCost(room, people = state.peopleCount, bikes = state.bikeCount) {
+      const estElec = 100000 * people; // ~28.5 kWh/người/tháng
+      const estWater = room.waterRate * people; // ~1 m3/người/tháng
+      const estParking = room.parking * bikes;
+      const rawTotal = room.rent + estElec + estWater + room.internet + estParking + room.cleaning + room.otherFee;
+      return Math.round(rawTotal / 10000) * 10000;
+    }
+
+    let toastTimeout = null;
+    function notify(message) {
+      const el = document.getElementById("toastBanner");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+      el.classList.remove("opacity-0", "translate-y-4");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-4");
+      }, 3000);
+    }
+
+    function openModal(html) {
+      const modal = document.getElementById("globalModal");
+      const box = document.getElementById("globalModalBox");
+      box.innerHTML = html;
+      modal.classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById("globalModal").classList.add("hidden");
+    }
+
+    function setRole(newRole) {
+      state.role = newRole;
+      const btnS = document.getElementById("navRoleStudent");
+      const btnL = document.getElementById("navRoleLandlord");
+      if (newRole === "student") {
+        btnS.className = "px-3 py-1.5 rounded-lg bg-navy-900 text-white shadow-xs transition flex items-center gap-1.5";
+        btnL.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition flex items-center gap-1.5";
+      } else {
+        btnL.className = "px-3 py-1.5 rounded-lg bg-emerald-600 text-white shadow-xs transition flex items-center gap-1.5";
+        btnS.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-navy-900 transition flex items-center gap-1.5";
+      }
+      render();
+    }
+
+    function goToStep(stepNumber) {
+      closeModal();
+      state.step = stepNumber;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    function resetAll() {
+      state.step = 1;
+      state.campusFilter = "all";
+      state.maxBudget = 3600000;
+      state.peopleCount = 1;
+      state.bikeCount = 1;
+      state.searchKeyword = "";
+      state.onlyFavorites = false;
+      state.priceLocked = false;
+      state.lockedRecord = null;
+      state.contractSigned = false;
+      state.assets = JSON.parse(JSON.stringify(DEFAULT_HANDOVER_ASSETS));
+      state.handoverCompleted = false;
+      setRole("student");
+      notify("Đã đặt lại toàn bộ quy trình về Bước 1");
+    }
+
+    // =========================================================================
+    // RENDER THANH ĐIỀU HƯỚNG 5 BƯỚC TRÊN TOP BAR
+    // =========================================================================
+    function renderSteppers() {
+      const desktopNav = document.getElementById("desktopStepper");
+      const tabletNav = document.getElementById("tabletStepper");
+
+      const desktopHtml = STEPS_META.map(s => {
+        const isCurrent = s.id === state.step;
+        const isDone = s.id < state.step;
+        let btnClass = "px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ";
+        if (isCurrent) {
+          btnClass += "bg-white text-navy-900 shadow-xs ring-1 ring-slate-200/80 font-bold";
+        } else if (isDone) {
+          btnClass += "text-emerald-700 hover:bg-white/60";
+        } else {
+          btnClass += "text-slate-500 hover:text-navy-900 hover:bg-white/60";
+        }
+
+        const dot = isDone
+          ? `<span class="w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">✓</span>`
+          : `<span class="w-4 h-4 rounded-full ${isCurrent ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'} flex items-center justify-center text-[10px] font-bold">${s.id}</span>`;
+
+        return `<button onclick="goToStep(${s.id})" class="${btnClass}">${dot}<span>${s.short.replace(/^\d+\.\s/, '')}</span></button>`;
+      }).join("");
+
+      const tabletHtml = STEPS_META.map(s => {
+        const isCurrent = s.id === state.step;
+        const isDone = s.id < state.step;
+        return `
+          <button onclick="goToStep(${s.id})"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+              isCurrent
+                ? 'bg-navy-900 text-white border-navy-900'
+                : isDone
+                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                  : 'bg-slate-50 text-slate-600 border-slate-200'
+            }">
+            <span>${s.full}</span>
+          </button>
+        `;
+      }).join("");
+
+      if (desktopNav) desktopNav.innerHTML = desktopHtml;
+      if (tabletNav) tabletNav.innerHTML = tabletHtml;
+    }
+
+    // =========================================================================
+    // BƯỚC 1: ĐĂNG NHẬP & XÁC THỰC ĐỊNH DANH 2 LỚP (HERO SPLIT SCREEN)
+    // =========================================================================
+    function renderStep1() {
+      const isStudent = state.role === "student";
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center py-2 sm:py-6 animate-view">
+          <!-- CỘT TRÁI (7 CỘT): HERO VALUE PROPOSITION -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-800 text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+              <span>Nền tảng PropTech chuẩn hóa giao dịch thuê trọ sinh viên</span>
+            </div>
+
+            <div class="space-y-3">
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-navy-900 leading-[1.16] tracking-tight">
+                Tìm trọ dễ dàng – <br class="hidden sm:inline" />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-navy-700 to-blue-600">Thuê nhà an tâm tuyệt đối</span>
+              </h1>
+              <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
+                Chấm dứt nỗi lo tin đăng ảo của môi giới, phụ phí ẩn đội giá hàng tháng và rủi ro mất tiền cọc nhờ hệ sinh thái xác thực 2 lớp, video quay liền mạch và hợp đồng điện tử chuẩn hóa.
+              </p>
+            </div>
+
+            <!-- Lưới 4 trụ cột giải pháp -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                  <i data-lucide="badge-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-navy-900">100% Chính chủ eKYC + Sổ đỏ</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Đối chiếu khuôn mặt CCCD gắn chip và Giấy chứng nhận quyền sở hữu nhà ở trước khi hiển thị bài đăng.
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                  <i data-lucide="video" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-navy-900">Video một cú máy không cắt ghép</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Quay trực tiếp từ mặt ngõ vào phòng, tự động gắn dấu thời gian (Timestamp) và tọa độ GPS thật.
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                  <i data-lucide="calculator" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-navy-900">Minh bạch chi phí trọn gói</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Công khai toàn bộ tiền phòng, điện, nước, wifi, gửi xe và kích hoạt Khóa bảng giá khi hẹn xem.
+                </p>
+              </div>
+
+              <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3">
+                  <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-sm text-navy-900">Hợp đồng bảo vệ tiền cọc</h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Mẫu hợp đồng cân bằng quyền lợi hoàn cọc 100% đi kèm Biên bản nghiệm thu bàn giao bằng hình ảnh.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI (5 CỘT): THẺ ĐĂNG NHẬP & XÁC THỰC -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 border border-slate-200/90">
+              <div class="flex items-center justify-between mb-5">
+                <div>
+                  <h2 class="font-display font-extrabold text-xl text-navy-900">Đăng nhập hệ thống</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Chọn vai trò để trải nghiệm luồng tính năng tương ứng</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                  Bảo mật SSL
+                </span>
+              </div>
+
+              <!-- Chuyển vai trò Sinh viên / Chủ trọ -->
+              <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-5 border border-slate-200/70">
+                <button type="button" onclick="setRole('student')"
+                  class="py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${isStudent ? 'bg-navy-900 text-white shadow-sm' : 'text-slate-600 hover:text-navy-900'}">
+                  <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                  <span>Sinh viên tìm trọ</span>
+                </button>
+                <button type="button" onclick="setRole('landlord')"
+                  class="py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${!isStudent ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:text-navy-900'}">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                  <span>Chủ trọ chính chủ</span>
+                </button>
+              </div>
+
+              <!-- Hộp trạng thái xác thực eKYC 2 lớp -->
+              <div class="mb-5 p-3.5 rounded-2xl ${isStudent ? 'bg-blue-50/80 border border-blue-200/80 text-blue-950' : 'bg-emerald-50 border border-emerald-200 text-emerald-950'} text-xs space-y-1.5">
+                <div class="flex items-center justify-between font-bold">
+                  <span class="flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 ${isStudent ? 'text-blue-600' : 'text-emerald-600'}"></i>
+                    <span>${isStudent ? 'Tài khoản Sinh viên đã xác thực' : 'Trạng thái Xác thực Chủ trọ 2 lớp'}</span>
+                  </span>
+                  <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white font-extrabold ${isStudent ? 'text-blue-700' : 'text-emerald-700'}">
+                    Đã kích hoạt
+                  </span>
+                </div>
+                <p class="text-[11px] opacity-85 leading-relaxed">
+                  ${isStudent
+                    ? 'Hồ sơ mẫu: Nguyễn Minh Anh (SV Năm 2 – ĐH Kinh tế Quốc dân). Được phép đặt lịch khóa giá & ký hợp đồng điện tử.'
+                    : 'Lớp 1: eKYC khuôn mặt khớp CCCD gắn chip. Lớp 2: Đã duyệt Sổ hồng chính chủ (Huy hiệu xanh lá).'}
+                </p>
+              </div>
+
+              <!-- Form nhập thông tin -->
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Email trường học hoặc Số điện thoại</label>
+                  <div class="relative">
+                    <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" value="${state.accountEmail}"
+                      oninput="state.accountEmail = this.value"
+                      class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-3 focus:ring-blue-600/10 transition" />
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-xs font-bold text-slate-700">Mật khẩu</label>
+                    <button type="button" onclick="notify('Đã gửi liên kết đặt lại mật khẩu qua Email sinh viên')" class="text-xs font-semibold text-blue-600 hover:underline">
+                      Quên mật khẩu?
+                    </button>
+                  </div>
+                  <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="${state.showPass ? 'text' : 'password'}" value="${state.accountPass}"
+                      oninput="state.accountPass = this.value"
+                      class="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-600 focus:ring-3 focus:ring-blue-600/10 transition" />
+                    <button type="button" onclick="state.showPass = !state.showPass; render();"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                      <i data-lucide="${state.showPass ? 'eye' : 'eye-off'}" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" onclick="notify('Đăng nhập thành công! Chuyển sang Tìm kiếm & Lọc phòng.'); goToStep(2);"
+                  class="w-full py-3 rounded-xl bg-gradient-to-r from-navy-900 to-blue-600 hover:from-navy-800 hover:to-blue-700 text-white font-bold text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+                  <span>Đăng nhập & Tìm phòng ngay</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <!-- Đăng nhập nhanh SSO -->
+              <div class="mt-5 pt-5 border-t border-slate-100">
+                <p class="text-[11px] text-center text-slate-400 font-medium mb-3">Hoặc xác thực nhanh qua tài khoản liên kết</p>
+                <div class="grid grid-cols-2 gap-3">
+                  <button type="button" onclick="notify('Xác thực Google Edu thành công!'); goToStep(2);"
+                    class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 flex items-center justify-center gap-2 transition">
+                    <span class="text-red-500 font-extrabold text-sm">G</span>
+                    <span>Google Edu</span>
+                  </button>
+                  <button type="button" onclick="openEkycModal()"
+                    class="py-2.5 px-3 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:bg-emerald-50 text-xs font-bold text-emerald-800 flex items-center justify-center gap-2 transition">
+                    <i data-lucide="scan-face" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Quy trình eKYC</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEkycModal() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="font-display font-extrabold text-base text-navy-900 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600"></i>
+              <span>Cơ chế Xác thực định danh 2 lớp (Chống tin đăng ảo)</span>
+            </h3>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="space-y-3 text-xs text-slate-600">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-navy-900 mb-1">Lớp 1: Định danh sinh trắc học (eKYC)</p>
+              <p>Chủ trọ quét trực tiếp CCCD gắn chip và đối chiếu khuôn mặt thời gian thực, loại bỏ tài khoản ẩn danh của môi giới tự do.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <p class="font-bold text-emerald-950 mb-1">Lớp 2: Chứng minh quyền sở hữu / khai thác hợp pháp</p>
+              <p>Tải lên Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở (Sổ đỏ/Sổ hồng) hoặc Hợp đồng ủy quyền quản lý có công chứng trùng khớp tên CCCD.</p>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">Đã hiểu</button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // BƯỚC 2: TÌM KIẾM & LỌC PHÒNG THEO TỔNG CHI PHÍ THỰC TẾ (SIDEBAR + GRID)
+    // =========================================================================
+    function getFilteredRoomsList() {
+      return ROOMS_DB.filter(room => {
+        if (state.onlyFavorites && !state.favorites.includes(room.id)) return false;
+        if (state.campusFilter !== "all" && room.campus !== state.campusFilter) return false;
+        const totalCost = computeAllInMonthlyCost(room);
+        if (totalCost > state.maxBudget) return false;
+        if (state.searchKeyword.trim() !== "") {
+          const q = state.searchKeyword.toLowerCase();
+          const match =
+            room.title.toLowerCase().includes(q) ||
+            room.address.toLowerCase().includes(q) ||
+            room.campus.toLowerCase().includes(q);
+          if (!match) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderStep2() {
+      const filteredRooms = getFilteredRoomsList();
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- Thanh tiêu đề & tìm kiếm nhanh -->
+          <div class="bg-white rounded-3xl p-5 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">Khám phá phòng trọ chính chủ</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                  ${filteredRooms.length} phòng phù hợp
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                Hệ thống tự động cộng <strong>Tiền phòng + Điện + Nước + Wifi + Gửi xe + Vệ sinh</strong> để bạn biết chính xác chi phí thực tế mỗi tháng.
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div class="relative w-full sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" value="${state.searchKeyword}"
+                  oninput="state.searchKeyword = this.value; render();"
+                  placeholder="Tìm tên đường, ngõ, trường..."
+                  class="w-full pl-10 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:bg-white focus:border-blue-600" />
+              </div>
+              <button onclick="state.onlyFavorites = !state.onlyFavorites; render();"
+                class="px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-1.5 shrink-0 transition ${
+                  state.onlyFavorites
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+                }">
+                <i data-lucide="heart" class="w-4 h-4 ${state.onlyFavorites ? 'fill-rose-500 text-rose-500' : ''}"></i>
+                <span>Đã lưu (${state.favorites.length})</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BỐ CỤC 2 CỘT DESKTOP: SIDEBAR 320PX + LƯỚI PHÒNG BÊN PHẢI -->
+          <div class="flex flex-col lg:flex-row gap-6 items-start">
+            <!-- SIDEBAR BỘ LỌC BÊN TRÁI (320px) -->
+            <aside class="w-full lg:w-[320px] shrink-0 bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs lg:sticky lg:top-24 space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h2 class="font-display font-bold text-sm text-navy-900">Bộ lọc Tổng chi phí</h2>
+                    <p class="text-[11px] text-slate-400">All-in Budget Filter</p>
+                  </div>
+                </div>
+                <button onclick="state.campusFilter='all'; state.maxBudget=3600000; state.peopleCount=1; state.bikeCount=1; state.searchKeyword=''; state.onlyFavorites=false; render();"
+                  class="text-[11px] font-semibold text-blue-600 hover:underline">
+                  Đặt lại
+                </button>
+              </div>
+
+              <!-- 1. Khu vực trường đại học -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Khu vực gần trường</label>
+                <select onchange="state.campusFilter = this.value; render();"
+                  class="w-full p-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-navy-900 focus:outline-none focus:border-blue-600">
+                  <option value="all" ${state.campusFilter === 'all' ? 'selected' : ''}>Tất cả các trường tại Hà Nội</option>
+                  <option value="ĐH Kinh tế Quốc dân (NEU)" ${state.campusFilter === 'ĐH Kinh tế Quốc dân (NEU)' ? 'selected' : ''}>ĐH Kinh tế Quốc dân (NEU)</option>
+                  <option value="HV Công nghệ BCVT (PTIT)" ${state.campusFilter === 'HV Công nghệ BCVT (PTIT)' ? 'selected' : ''}>HV Công nghệ BCVT (PTIT)</option>
+                  <option value="ĐH Bách Khoa Hà Nội (HUST)" ${state.campusFilter === 'ĐH Bách Khoa Hà Nội (HUST)' ? 'selected' : ''}>ĐH Bách Khoa Hà Nội (HUST)</option>
+                  <option value="Khu vực Cầu Giấy (ĐHQGHN / Báo chí)" ${state.campusFilter === 'Khu vực Cầu Giấy (ĐHQGHN / Báo chí)' ? 'selected' : ''}>Khu vực Cầu Giấy (ĐHQGHN)</option>
+                </select>
+              </div>
+
+              <!-- 2. Thanh trượt ngân sách tối đa/tháng (Trọn gói) -->
+              <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold text-amber-950">Ngân sách trọn gói tối đa</label>
+                  <span class="text-xs font-extrabold text-blue-700 bg-white px-2.5 py-0.5 rounded-lg border border-amber-200">
+                    ≤ ${formatCurrency(state.maxBudget)}
+                  </span>
+                </div>
+                <input type="range" min="2300000" max="4200000" step="100000" value="${state.maxBudget}"
+                  oninput="state.maxBudget = Number(this.value); render();"
+                  class="w-full" />
+                <div class="flex justify-between text-[10px] font-medium text-amber-900/75">
+                  <span>2.300.000đ</span>
+                  <span>3.200.000đ</span>
+                  <span>4.200.000đ</span>
+                </div>
+              </div>
+
+              <!-- 3. Nhu cầu sử dụng thực tế (Số người ở & Số xe máy) -->
+              <div class="space-y-3">
+                <p class="text-xs font-bold text-slate-700">Nhu cầu sử dụng để tính điện, nước, xe:</p>
+
+                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+                  <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <i data-lucide="users" class="w-4 h-4 text-blue-600"></i>
+                    <span>Số người ở</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="if(state.peopleCount>1){state.peopleCount--; render();}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-navy-900 hover:bg-blue-50">-</button>
+                    <span class="text-xs font-extrabold w-12 text-center">${state.peopleCount} người</span>
+                    <button onclick="if(state.peopleCount<3){state.peopleCount++; render();}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-navy-900 hover:bg-blue-50">+</button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+                  <div class="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <i data-lucide="bike" class="w-4 h-4 text-blue-600"></i>
+                    <span>Số xe máy gửi</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="if(state.bikeCount>0){state.bikeCount--; render();}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-navy-900 hover:bg-blue-50">-</button>
+                    <span class="text-xs font-extrabold w-12 text-center">${state.bikeCount} xe</span>
+                    <button onclick="if(state.bikeCount<3){state.bikeCount++; render();}" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-navy-900 hover:bg-blue-50">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cam kết minh bạch -->
+              <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 text-[11px] text-emerald-950 flex items-start gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+                <span>100% tin đăng hiển thị bên phải đã được kiểm duyệt quyền sở hữu và video quay tại chỗ.</span>
+              </div>
+            </aside>
+
+            <!-- LƯỚI DANH SÁCH PHÒNG TRỌ BÊN PHẢI (2 CỘT RỘNG RÃI) -->
+            <section class="flex-1 w-full">
+              ${filteredRooms.length === 0 ? `
+                <div class="bg-white rounded-3xl p-12 text-center border border-slate-200/80 shadow-xs">
+                  <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="search-x" class="w-7 h-7"></i>
+                  </div>
+                  <h3 class="font-display font-bold text-base text-navy-900">Chưa có phòng nào nằm trong ngưỡng ngân sách này</h3>
+                  <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+                    Bạn hãy kéo thanh trượt <strong>Ngân sách trọn gói tối đa</strong> lên cao hơn hoặc chọn "Tất cả các trường tại Hà Nội".
+                  </p>
+                  <button onclick="state.maxBudget=4000000; state.campusFilter='all'; state.onlyFavorites=false; render();"
+                    class="mt-4 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition">
+                    Hiển thị toàn bộ phòng xác thực
+                  </button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  ${filteredRooms.map(room => {
+                    const isFav = state.favorites.includes(room.id);
+                    const allInTotal = computeAllInMonthlyCost(room);
+                    return `
+                      <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                          <!-- Ảnh đại diện & Huy hiệu -->
+                          <div class="relative h-52 bg-slate-200 overflow-hidden cursor-pointer" onclick="openRoomDetail(${room.id})">
+                            <img src="${room.image}" alt="${room.title}"
+                              onerror="this.src='https://placehold.co/800x450/DBEAFE/1E3A8A?text=Tro+That+Chinh+Chu'"
+                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-black/15"></div>
+
+                            <!-- Huy hiệu Chính chủ đã xác thực -->
+                            <div class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-xs text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                              <span>Chính chủ đã xác thực</span>
+                            </div>
+
+                            <!-- Nút yêu thích -->
+                            <button type="button" onclick="event.stopPropagation(); toggleFavoriteRoom(${room.id});"
+                              class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 hover:scale-110 flex items-center justify-center shadow-sm transition">
+                              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-slate-600'}"></i>
+                            </button>
+
+                            <!-- Badge Video 1 cú máy & Diện tích -->
+                            <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
+                              <span class="bg-slate-900/80 backdrop-blur-xs px-2.5 py-1 rounded-lg font-semibold flex items-center gap-1.5">
+                                <i data-lucide="video" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Video thực tế 1 cú máy</span>
+                              </span>
+                              <span class="bg-blue-600/90 px-2.5 py-1 rounded-lg font-bold">${room.area}m²</span>
+                            </div>
+                          </div>
+
+                          <!-- Nội dung thẻ -->
+                          <div class="p-5">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-blue-700 mb-1">
+                              <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                              <span>${room.distance}</span>
+                            </div>
+
+                            <h3 onclick="openRoomDetail(${room.id})" class="font-display font-bold text-base text-navy-900 hover:text-blue-600 cursor-pointer line-clamp-1">
+                              ${room.title}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5 line-clamp-1">${room.address}</p>
+
+                            <!-- Giá thuê cơ bản & Đơn giá dịch vụ -->
+                            <div class="mt-3.5 pt-3.5 border-t border-slate-100 flex items-baseline justify-between">
+                              <div>
+                                <span class="text-[11px] text-slate-400 block">Giá thuê cơ bản</span>
+                                <span class="font-display font-extrabold text-lg text-navy-900">${formatCurrency(room.rent)}<span class="text-xs font-medium text-slate-500">/tháng</span></span>
+                              </div>
+                              <div class="text-right text-[11px] text-slate-600 space-y-0.5">
+                                <div>⚡ Điện: <strong>${formatCurrency(room.elecRate)}/kWh</strong></div>
+                                <div>💧 Nước: <strong>${formatCurrency(room.waterRate)}/m³</strong></div>
+                              </div>
+                            </div>
+
+                            <!-- Thẻ tổng chi phí ước tính thực tế nổi bật -->
+                            <div class="mt-3.5 bg-amber-50 border border-amber-200/90 rounded-2xl p-3 flex items-center justify-between">
+                              <div>
+                                <span class="text-[11px] font-semibold text-amber-900 block">
+                                  Tổng chi phí ước tính (${state.peopleCount} người, ${state.bikeCount} xe)
+                                </span>
+                                <span class="font-display font-extrabold text-base text-amber-950">
+                                  ~ ${formatCurrency(allInTotal)}/tháng
+                                </span>
+                              </div>
+                              <span class="text-[10px] font-bold bg-white text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg">
+                                0đ phí ẩn
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Nút hành động dưới thẻ -->
+                        <div class="px-5 pb-5">
+                          <button onclick="openRoomDetail(${room.id})"
+                            class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-blue-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            <span>Xem chi tiết & Video thực tế</span>
+                          </button>
+                        </div>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleFavoriteRoom(id) {
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
+        notify("Đã bỏ phòng khỏi danh sách đã lưu");
+      } else {
+        state.favorites.push(id);
+        notify("Đã lưu phòng vào danh sách theo dõi");
+      }
+      render();
+    }
+
+    function openRoomDetail(id) {
+      state.selectedRoomId = id;
+      state.mediaTab = "video";
+      goToStep(3);
+    }
+
+    // =========================================================================
+    // BƯỚC 3: CHI TIẾT PHÒNG, VIDEO MỘT CÚ MÁY & KHÓA BẢNG GIÁ (65% / 35%)
+    // =========================================================================
+    function renderStep3() {
+      const room = getCurrentRoom();
+      const allInTotal = computeAllInMonthlyCost(room);
+
+      return `
+        <div class="space-y-5 animate-view">
+          <!-- Thanh Breadcrumb quay lại -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="goToStep(2)" class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 hover:text-navy-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs transition">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>Quay lại danh sách phòng</span>
+            </button>
+
+            <div class="flex items-center gap-2 text-xs">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold flex items-center gap-1.5">
+                <i data-lucide="badge-check" class="w-4 h-4"></i>
+                <span>Chính chủ đã xác thực eKYC & Sổ hồng</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- BỐ CỤC 2 CỘT DESKTOP: TRÁI 65% + PHẢI 35% STICKY -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- CỘT TRÁI (8 CỘT ~ 66%): TRÌNH PHÁT VIDEO ONE-TAKE & BẢNG KÊ CHI PHÍ -->
+            <div class="lg:col-span-8 space-y-6">
+              <!-- Card Media: Chuyển đổi Video 1 cú máy / Ảnh thực tế -->
+              <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-xs">
+                <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <button onclick="state.mediaTab='video'; render();"
+                      class="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${state.mediaTab === 'video' ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                      <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                      <span>Video quay thực tế 1 cú máy (One-take)</span>
+                    </button>
+                    <button onclick="state.mediaTab='photo'; render();"
+                      class="px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${state.mediaTab === 'photo' ? 'bg-navy-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                      <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                      <span>Ảnh hiện trạng không chỉnh sửa</span>
+                    </button>
+                  </div>
+                  <span class="text-[11px] font-mono text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">
+                    GPS: ${room.gps}
+                  </span>
+                </div>
+
+                <!-- Khung hiển thị Media rộng rãi -->
+                <div class="relative h-[360px] sm:h-[420px] bg-slate-950 overflow-hidden">
+                  <img src="${room.image}" alt="${room.title}"
+                    onerror="this.src='https://placehold.co/1000x500/0F172A/FFFFFF?text=Video+Thuc+Te+1+Cu+May'"
+                    class="w-full h-full object-cover ${state.mediaTab === 'video' ? 'opacity-45 scale-102' : 'opacity-100'} transition duration-500" />
+
+                  ${state.mediaTab === "video" ? `
+                    <!-- Lớp phủ thông tin xác thực Video One-Take -->
+                    <div class="absolute inset-0 p-5 sm:p-6 flex flex-col justify-between text-white">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-2 bg-rose-600 px-3 py-1 rounded-full text-xs font-bold shadow-md">
+                          <span class="w-2 h-2 rounded-full bg-white rec-indicator"></span>
+                          <span>ONE-TAKE CAMERA • KHÔNG CẮT GHÉP</span>
+                        </div>
+                        <div class="bg-slate-900/80 backdrop-blur-xs border border-white/15 px-3 py-1 rounded-xl text-xs font-mono">
+                          🕒 Timestamp: ${room.recordedAt}
+                        </div>
+                      </div>
+
+                      <!-- Bảng mốc thời gian cảnh quay liền mạch -->
+                      <div class="max-w-xl bg-slate-900/80 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2.5">
+                        <p class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                          <i data-lucide="shield-check" class="w-4 h-4"></i>
+                          <span>Lộ trình quay liền mạch từ cổng ngõ vào phòng (Chống tin ảo):</span>
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          ${room.timeline.map(item => `
+                            <div class="bg-white/5 border border-white/10 rounded-xl p-2">
+                              <span class="font-mono font-bold text-amber-300">${item.time}</span>
+                              <p class="text-[11px] text-slate-200 mt-0.5">${item.desc}</p>
+                            </div>
+                          `).join('')}
+                        </div>
+                      </div>
+
+                      <div class="flex items-center justify-between text-xs text-slate-300">
+                        <span>Khóa tải ảnh từ thư viện • Quay trực tiếp bằng camera ứng dụng Trọ Thật</span>
+                        <span class="font-bold text-white">00:48 / 00:48</span>
+                      </div>
+                    </div>
+                  ` : `
+                    <div class="absolute bottom-4 left-4 bg-slate-900/80 text-white px-3.5 py-1.5 rounded-xl text-xs font-medium">
+                      Ảnh chụp nguyên bản không dùng bộ lọc chỉnh màu • Diện tích thực: ${room.area}m²
+                    </div>
+                  `}
+                </div>
+
+                <!-- Tiêu đề & Thông tin chủ trọ -->
+                <div class="p-6">
+                  <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                      <h1 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">${room.title}</h1>
+                      <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                        <span>${room.address}</span>
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${room.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${t}</span>`).join('')}
+                    </div>
+                  </div>
+
+                  <!-- Thẻ hồ sơ Chủ trọ chính chủ -->
+                  <div class="mt-5 p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                        ${room.landlordName.split(" ").pop()[0]}
+                      </div>
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-bold text-sm text-navy-900">${room.landlordName}</span>
+                          <span class="text-[11px] font-bold text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
+                            ✓ Chính chủ xác thực
+                          </span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-0.5">${room.ownershipDoc} • SĐT: <strong>${room.landlordPhone}</strong></p>
+                      </div>
+                    </div>
+                    <button onclick="notify('Đã mở cửa sổ nhắn tin trực tiếp với chủ trọ ${room.landlordName}')"
+                      class="px-4 py-2 rounded-xl bg-white hover:bg-emerald-100/60 text-emerald-800 border border-emerald-300 text-xs font-bold shrink-0 transition">
+                      Nhắn tin trực tiếp
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BẢNG KÊ CHI PHÍ TRỌN GÓI CHUẨN HÓA (STANDARDIZED COST BREAKDOWN) -->
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h2 class="font-display font-extrabold text-lg text-navy-900">Bảng kê chi phí trọn gói chuẩn hóa</h2>
+                    <p class="text-xs text-slate-500">Mọi khoản thu đều cố định bằng văn bản, cam kết không phát sinh phụ phí ẩn</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">
+                    Chuẩn hóa 7 hạng mục
+                  </span>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-slate-500 text-xs">
+                        <th class="py-2.5 font-bold">Khoản mục chi phí</th>
+                        <th class="py-2.5 font-bold">Đơn giá niêm yết</th>
+                        <th class="py-2.5 font-bold">Cách tính / Ghi chú minh bạch</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      <tr>
+                        <td class="py-3 font-bold text-navy-900">1. Tiền thuê phòng</td>
+                        <td class="py-3 font-extrabold text-blue-700">${formatCurrency(room.rent)}/tháng</td>
+                        <td class="py-3 text-slate-500 text-xs">Cố định suốt 12 tháng hợp đồng</td>
+                      </tr>
+                      <tr>
+                        <td class="py-3 font-semibold text-slate-800">2. Tiền điện</td>
+                        <td class="py-3 font-bold text-slate-900">${formatCurrency(room.elecRate)}/kWh</td>
+                        <td class="py-3 text-slate-500 text-xs">Công tơ điện riêng từng phòng, chốt số cuối tháng</td>
+                      </tr>
+                      <tr>
+                        <td class="py-3 font-semibold text-slate-800">3. Tiền nước</td>
+                        <td class="py-3 font-bold text-slate-900">${formatCurrency(room.waterRate)}/m³</td>
+                        <td class="py-3 text-slate-500 text-xs">Đồng hồ nước riêng minh bạch</td>
+                      </tr>
+                      <tr>
+                        <td class="py-3 font-semibold text-slate-800">4. Internet / Wifi</td>
+                        <td class="py-3 font-bold text-slate-900">${formatCurrency(room.internet)}/tháng</td>
+                        <td class="py-3 text-slate-500 text-xs">Cáp quang tốc độ cao riêng từng tầng</td>
+                      </tr>
+                      <tr>
+                        <td class="py-3 font-semibold text-slate-800">5. Phí gửi xe máy</td>
+                        <td class="py-3 font-bold text-slate-900">${formatCurrency(room.parking)}/xe/tháng</td>
+                        <td class="py-3 text-slate-500 text-xs">Hầm để xe có camera & khóa vân tay</td>
+                      </tr>
+                      <tr>
+                        <td class="py-3 font-semibold text-slate-800">6. Phí vệ sinh & an ninh chung</td>
+                        <td class="py-3 font-bold text-slate-900">${formatCurrency(room.cleaning)}/tháng</td>
+                        <td class="py-3 text-slate-500 text-xs">Thu gom rác & vệ sinh hành lang 3 lần/tuần</td>
+                      </tr>
+                      <tr class="bg-emerald-50/40">
+                        <td class="py-3 font-bold text-emerald-900">7. Phí khác (Thang máy, quản lý...)</td>
+                        <td class="py-3 font-extrabold text-emerald-700">0đ</td>
+                        <td class="py-3 text-emerald-800 text-xs font-medium">Không thu thêm bất kỳ khoản nào ngoài bảng này</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI (4 CỘT ~ 34%): THẺ TÍNH PHÍ & ĐẶT LỊCH KHÓA BẢNG GIÁ (STICKY) -->
+            <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-lg shadow-slate-900/5 space-y-5">
+                <div class="border-b border-slate-100 pb-4">
+                  <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Giá thuê cơ bản</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="font-display font-extrabold text-3xl text-navy-900">${formatCurrency(room.rent)}</span>
+                    <span class="text-xs font-semibold text-slate-500">/tháng</span>
+                  </div>
+                </div>
+
+                <!-- Công cụ tùy chỉnh số người / số xe để tính tổng chi phí -->
+                <div class="space-y-3">
+                  <p class="text-xs font-bold text-slate-700">Ước tính tổng chi phí theo nhu cầu của bạn:</p>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-medium text-slate-600">Người ở</span>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="if(state.peopleCount>1){state.peopleCount--; render();}" class="w-6 h-6 rounded bg-white border border-slate-200 font-bold text-xs">-</button>
+                        <span class="text-xs font-extrabold">${state.peopleCount}</span>
+                        <button onclick="if(state.peopleCount<3){state.peopleCount++; render();}" class="w-6 h-6 rounded bg-white border border-slate-200 font-bold text-xs">+</button>
+                      </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                      <span class="text-xs font-medium text-slate-600">Xe máy</span>
+                      <div class="flex items-center gap-1.5">
+                        <button onclick="if(state.bikeCount>0){state.bikeCount--; render();}" class="w-6 h-6 rounded bg-white border border-slate-200 font-bold text-xs">-</button>
+                        <span class="text-xs font-extrabold">${state.bikeCount}</span>
+                        <button onclick="if(state.bikeCount<3){state.bikeCount++; render();}" class="w-6 h-6 rounded bg-white border border-slate-200 font-bold text-xs">+</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Hộp vàng nổi bật Tổng chi phí dự kiến -->
+                  <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-amber-950">Tổng chi phí dự kiến</span>
+                      <span class="text-[10px] font-bold bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-md">Trọn gói/tháng</span>
+                    </div>
+                    <p class="font-display font-extrabold text-2xl text-amber-950 mt-1">
+                      ~ ${formatCurrency(allInTotal)}/tháng
+                    </p>
+                    <p class="text-[11px] text-amber-900/80 mt-1">
+                      Đã bao gồm tiền phòng, điện nước ước tính, wifi, gửi xe & vệ sinh.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Chọn ngày giờ xem phòng trực tiếp -->
+                <div class="space-y-2.5 pt-1">
+                  <label class="block text-xs font-bold text-slate-700">Đặt lịch xem phòng trực tiếp với chính chủ:</label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input type="date" value="${state.visitDate}" onchange="state.visitDate = this.value"
+                      class="p-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600" />
+                    <select onchange="state.visitSlot = this.value"
+                      class="p-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600">
+                      <option value="09:30 Sáng" ${state.visitSlot === '09:30 Sáng' ? 'selected' : ''}>09:30 Sáng</option>
+                      <option value="15:00 Chiều" ${state.visitSlot === '15:00 Chiều' ? 'selected' : ''}>15:00 Chiều</option>
+                      <option value="18:30 Tối" ${state.visitSlot === '18:30 Tối' ? 'selected' : ''}>18:30 Tối</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Nút Đặt lịch & Kích hoạt Khóa bảng giá -->
+                <button onclick="activatePriceLockSnapshot()"
+                  class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-navy-900 to-blue-600 hover:from-navy-800 hover:to-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                  <span>Đặt lịch & Kích hoạt Khóa bảng giá</span>
+                </button>
+
+                <!-- Phiếu chứng nhận Price-Lock Snapshot sau khi bấm -->
+                ${state.priceLocked ? `
+                  <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4 space-y-2.5 animate-view">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                        <span>PHIẾU KHÓA BẢNG GIÁ</span>
+                      </span>
+                      <span class="font-mono text-[10px] font-bold bg-white text-emerald-800 px-2 py-0.5 rounded border border-emerald-200">
+                        ${state.lockedRecord.code}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-emerald-900 leading-relaxed">
+                      Đã cố định giá phòng <strong>${formatCurrency(state.lockedRecord.rent)}</strong> và tổng dự kiến <strong>~${formatCurrency(state.lockedRecord.total)}/tháng</strong> cho lịch hẹn <strong>${state.visitSlot} (${state.visitDate})</strong>.
+                    </p>
+                    <button onclick="goToStep(4)"
+                      class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+                      <span>Tiếp tục sang Hợp đồng chuẩn hóa</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                ` : `
+                  <p class="text-[11px] text-center text-slate-400">
+                    Price-Lock Snapshot giúp cố định đơn giá niêm yết làm căn cứ khi ký hợp đồng.
+                  </p>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function activatePriceLockSnapshot() {
+      const room = getCurrentRoom();
+      state.priceLocked = true;
+      state.lockedRecord = {
+        code: `SNAP-${room.id}892`,
+        rent: room.rent,
+        total: computeAllInMonthlyCost(room),
+        date: state.visitDate,
+        slot: state.visitSlot
+      };
+      notify("Đã kích hoạt Khóa bảng giá (Price-Lock Snapshot) thành công!");
+      render();
+    }
+
+    // =========================================================================
+    // BƯỚC 4: HỢP ĐỒNG THUÊ TRỌ CHUẨN HÓA & 5 BƯỚC TỰ VỆ (2 CỘT DESKTOP)
+    // =========================================================================
+    function renderStep4() {
+      const room = getCurrentRoom();
+      const lockedTotal = state.lockedRecord ? state.lockedRecord.total : computeAllInMonthlyCost(room);
+
+      return `
+        <div class="space-y-5 animate-view">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">Hợp đồng thuê trọ chuẩn hóa & Bảo vệ tiền cọc</h1>
+              <p class="text-xs text-slate-500 mt-0.5">Tự động đồng bộ thông tin xác thực và Bảng giá đã khóa vào mẫu hợp đồng cân bằng quyền lợi hai bên</p>
+            </div>
+            <button onclick="goToStep(3)" class="text-xs font-bold text-slate-600 hover:text-navy-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
+              ← Quay lại Chi tiết phòng
+            </button>
+          </div>
+
+          <!-- BỐ CỤC 2 CỘT DESKTOP -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- CỘT TRÁI (5 CỘT): CẨM NANG 5 BƯỚC TỰ VỆ + TÓM TẮT 4 ĐIỀU KHOẢN -->
+            <div class="lg:col-span-5 space-y-5">
+              <!-- Cảnh báo Cẩm nang 5 bước tự vệ trước khi chuyển cọc -->
+              <div class="bg-amber-50 border border-amber-300 rounded-3xl p-5 space-y-3 shadow-xs">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <h2 class="font-display font-extrabold text-sm text-amber-950">Cẩm nang 5 bước tự vệ trước khi chuyển cọc</h2>
+                    <p class="text-[11px] text-amber-800">Kiểm tra đủ 5 nguyên tắc an toàn trước khi giao tiền</p>
+                  </div>
+                </div>
+
+                <ol class="space-y-2 text-xs text-amber-950">
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span><strong>Không chuyển cọc giữ chỗ từ xa</strong> khi chưa đến xem trực tiếp hiện trạng phòng.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span><strong>Tên chủ tài khoản nhận tiền</strong> phải trùng khớp 100% với chủ trọ <strong>${room.landlordName}</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span><strong>Đối chiếu Bảng giá đã khóa</strong> (điện, nước, wifi, gửi xe) trước khi đặt bút ký.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <span><strong>Giữ điều khoản hoàn cọc 100%</strong> khi kết thúc hợp đồng hoặc báo trước 30 ngày.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-950 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">5</span>
+                    <span><strong>Chụp ảnh Biên bản bàn giao</strong> ngay tại thời điểm nhận chìa khóa ở Bước 5.</span>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Tóm tắt 4 nhóm điều khoản cốt lõi -->
+              <div class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-xs space-y-3.5">
+                <h3 class="font-display font-extrabold text-sm text-navy-900">Tóm tắt 4 nhóm điều khoản đã chuẩn hóa</h3>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                  <div class="flex items-center gap-2 text-xs font-bold text-blue-700">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>1. Thông tin pháp lý các bên</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 pl-6">Bên A: ${room.landlordName} (Đã duyệt eKYC) • Bên B: ${state.tenantName}.</p>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                  <div class="flex items-center gap-2 text-xs font-bold text-blue-700">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>2. Giá thuê & Chi phí đã khóa</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 pl-6">Tiền phòng ${formatCurrency(room.rent)}/tháng • Tổng dự kiến ~${formatCurrency(lockedTotal)}/tháng. Cấm thu phí ngoài bảng kê.</p>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+                  <div class="flex items-center gap-2 text-xs font-bold text-emerald-800">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                    <span>3. Điều khoản hoàn trả 100% tiền cọc</span>
+                  </div>
+                  <p class="text-[11px] text-emerald-950 pl-6">Tiền cọc ${formatCurrency(room.rent)} được hoàn đủ 100% khi báo trước 30 ngày và bàn giao đúng hiện trạng.</p>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1">
+                  <div class="flex items-center gap-2 text-xs font-bold text-blue-700">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>4. Quyền & Nghĩa vụ cân bằng</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 pl-6">Chủ trọ không tự ý tăng giá trong 12 tháng; sửa chữa hư hỏng kết cấu trong 48 giờ.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI (7 CỘT): KHUNG XEM TRƯỚC TRANG GIẤY HỢP ĐỒNG & KÝ ĐIỆN TỬ -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="contract-paper rounded-3xl p-6 sm:p-8 space-y-5">
+                <!-- Quốc hiệu & Tiêu đề văn bản -->
+                <div class="text-center border-b border-slate-200 pb-4 space-y-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-slate-700">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
+                  <p class="text-xs font-semibold text-slate-600">Độc lập – Tự do – Hạnh phúc</p>
+                  <div class="pt-2">
+                    <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">MÃ HỢP ĐỒNG CHUẨN: HD-TT2026-8892</span>
+                    <h2 class="font-display font-extrabold text-lg sm:text-xl text-navy-900 mt-2">HỢP ĐỒNG THUÊ PHÒNG TRỌ SINH VIÊN</h2>
+                  </div>
+                </div>
+
+                <!-- Nội dung các điều khoản chính -->
+                <div class="space-y-3.5 text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/70">
+                    <div>
+                      <p class="font-bold text-navy-900">BÊN CHO THUÊ (BÊN A):</p>
+                      <p>Ông/Bà: <strong>${room.landlordName}</strong></p>
+                      <p>CCCD: ${room.cccdCode} • SĐT: ${room.landlordPhone}</p>
+                      <p class="text-emerald-700 font-semibold text-[11px]">✓ Đã xác thực quyền sở hữu hợp pháp</p>
+                    </div>
+                    <div>
+                      <p class="font-bold text-navy-900">BÊN THUÊ TRỌ (BÊN B):</p>
+                      <input type="text" value="${state.tenantName}" oninput="state.tenantName = this.value"
+                        class="mt-0.5 w-full px-2.5 py-1 text-xs font-bold bg-white border border-slate-300 rounded-lg text-navy-900" />
+                      <p class="mt-1">CCCD: ${state.tenantCCCD} • Sinh viên</p>
+                    </div>
+                  </div>
+
+                  <p>
+                    <strong>Điều 1. Đối tượng và Địa điểm thuê:</strong> Bên A đồng ý cho Bên B thuê <strong>${room.title}</strong> tại địa chỉ <em>${room.address}</em>. Thời hạn thuê: <strong>12 tháng</strong> (từ ngày 05/12/2026 đến ngày 05/12/2027).
+                  </p>
+
+                  <p>
+                    <strong>Điều 2. Giá thuê và Biểu phí dịch vụ cố định (Theo Price-Lock Snapshot):</strong>
+                    Giá thuê phòng là <strong>${formatCurrency(room.rent)}/tháng</strong>. Đơn giá dịch vụ: Điện <strong>${formatCurrency(room.elecRate)}/kWh</strong>; Nước <strong>${formatCurrency(room.waterRate)}/m³</strong>; Internet <strong>${formatCurrency(room.internet)}/tháng</strong>; Gửi xe <strong>${formatCurrency(room.parking)}/xe/tháng</strong>; Vệ sinh <strong>${formatCurrency(room.cleaning)}/tháng</strong>; Phụ phí khác: <strong>0đ</strong>. Bên A cam kết không tự ý điều chỉnh tăng giá trong suốt thời hạn hợp đồng.
+                  </p>
+
+                  <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-emerald-950">
+                    <strong>Điều 3. Quy định Tiền đặt cọc & Cam kết hoàn cọc 100%:</strong>
+                    Bên B đặt cọc số tiền bằng 01 tháng tiền phòng là <strong>${formatCurrency(room.rent)}</strong>. Bên A có trách nhiệm hoàn trả <strong>100% tiền đặt cọc</strong> cho Bên B ngay tại thời điểm thanh lý hợp đồng nếu Bên B thông báo chấm dứt hợp đồng trước tối thiểu <strong>30 ngày</strong> và bàn giao tài sản đúng hiện trạng ghi nhận tại Phụ lục Biên bản nghiệm thu (Bước 5).
+                  </div>
+                </div>
+
+                <!-- Khu vực Chữ ký điện tử 2 bên -->
+                <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4 text-center">
+                  <div class="p-3.5 rounded-2xl bg-emerald-50/50 border border-emerald-200">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">Đại diện Bên A (Chủ trọ)</p>
+                    <p class="font-serif italic text-base font-bold text-emerald-800 my-2">${room.landlordName}</p>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-white px-2.5 py-0.5 rounded-full border border-emerald-200">
+                      ✓ Đã ký số eKYC
+                    </span>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl ${state.contractSigned ? 'bg-blue-50/60 border border-blue-200' : 'bg-slate-50 border border-dashed border-slate-300'}">
+                    <p class="text-[11px] font-bold text-slate-500 uppercase">Đại diện Bên B (Sinh viên)</p>
+                    ${state.contractSigned ? `
+                      <p class="font-serif italic text-base font-bold text-blue-900 my-2">${state.tenantName}</p>
+                      <span class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700 bg-white px-2.5 py-0.5 rounded-full border border-blue-200">
+                        ✓ Đã ký lúc ${state.signedTimestamp}
+                      </span>
+                    ` : `
+                      <p class="text-xs text-slate-400 my-2.5">Chưa ký xác nhận</p>
+                      <button onclick="signContractNow()" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+                        ✍️ Bấm ký điện tử ngay
+                      </button>
+                    `}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Thanh nút hành động dưới Hợp đồng -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="notify('Đã tải xuống tệp PDF: HopDong_TroThat_ChuanHoa.pdf')"
+                  class="px-4 py-3 rounded-2xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold text-xs flex items-center gap-2 shadow-2xs transition">
+                  <i data-lucide="download" class="w-4 h-4"></i>
+                  <span>Tải bản hợp đồng (PDF)</span>
+                </button>
+
+                <button onclick="proceedToHandover()"
+                  class="px-6 py-3 rounded-2xl bg-gradient-to-r from-navy-900 to-blue-600 hover:from-navy-800 hover:to-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-600/25 flex items-center gap-2 transition">
+                  <span>${state.contractSigned ? 'Tiếp tục sang Nghiệm thu bàn giao' : 'Ký xác nhận & Sang Nghiệm thu bàn giao'}</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function signContractNow() {
+      state.contractSigned = true;
+      const now = new Date();
+      state.signedTimestamp = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} • 02/12/2026`;
+      notify("Đã ký điện tử Hợp đồng thuê trọ chuẩn hóa!");
+      render();
+    }
+
+    function proceedToHandover() {
+      if (!state.contractSigned) {
+        signContractNow();
+      }
+      goToStep(5);
+    }
+
+    // =========================================================================
+    // BƯỚC 5: NGHIỆM THU BÀN GIAO BẰNG HÌNH ẢNH CÓ DẤU THỜI GIAN (2 CỘT DESKTOP)
+    // =========================================================================
+    function renderStep5() {
+      const room = getCurrentRoom();
+      const scratchCount = state.assets.filter(a => a.status === "Trầy xước sẵn").length;
+
+      return `
+        <div class="space-y-5 animate-view">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <h1 class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">Biên bản nghiệm thu bàn giao bằng hình ảnh</h1>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                  Phụ lục bảo vệ cọc
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Ghi nhận trung thực hiện trạng tài sản ngày nhận phòng kèm ảnh đóng dấu thời gian (Timestamp) & GPS</p>
+            </div>
+            <button onclick="goToStep(4)" class="text-xs font-bold text-slate-600 hover:text-navy-900 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
+              ← Quay lại Hợp đồng
+            </button>
+          </div>
+
+          <!-- BỐ CỤC 2 CỘT DESKTOP -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- CỘT TRÁI (6 CỘT): LƯỚI 6 THẺ KIỂM TRA TÀI SẢN & GHI CHÚ -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="font-display font-extrabold text-base text-navy-900">1. Kiểm tra hiện trạng 6 nhóm tài sản</h2>
+                  <p class="text-xs text-slate-500">Bấm trực tiếp vào từng thẻ để chuyển đổi trạng thái kiểm tra</p>
+                </div>
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+                  ${state.assets.length}/6 hạng mục
+                </span>
+              </div>
+
+              <!-- Lưới 6 thẻ tài sản -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${state.assets.map(asset => {
+                  const badgeStyle =
+                    asset.status === "Mới"
+                      ? "bg-blue-50 text-blue-700 border-blue-200"
+                      : asset.status === "Hoạt động tốt"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : "bg-amber-50 text-amber-800 border-amber-300";
+                  return `
+                    <button type="button" onclick="toggleAssetStatus('${asset.id}')"
+                      class="p-4 rounded-2xl border border-slate-200/90 hover:border-blue-400 hover:shadow-sm bg-slate-50/50 hover:bg-white text-left transition flex items-start justify-between gap-3">
+                      <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 text-navy-700 flex items-center justify-center shrink-0 shadow-2xs">
+                          <i data-lucide="${asset.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                          <p class="font-display font-bold text-sm text-navy-900">${asset.name}</p>
+                          <p class="text-[11px] text-slate-500 mt-0.5">${asset.desc}</p>
+                          <span class="mt-2 inline-block px-2.5 py-0.5 rounded-lg border text-[11px] font-bold ${badgeStyle}">
+                            ${asset.status}
+                          </span>
+                        </div>
+                      </div>
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-400 shrink-0 mt-1"></i>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Ô nhập ghi chú hiện trạng -->
+              <div>
+                <label class="block text-xs font-bold text-navy-900 mb-1.5">2. Ghi chú hiện trạng bổ sung (Chốt số điện/nước, vết trầy xước sẵn...)</label>
+                <textarea rows="3" oninput="state.handoverNote = this.value"
+                  placeholder="Nhập ghi chú đối chiếu giữa hai bên..."
+                  class="w-full p-3.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:bg-white focus:border-blue-600 leading-relaxed">${state.handoverNote}</textarea>
+              </div>
+            </div>
+
+            <!-- CỘT PHẢI (6 CỘT): ĐÍNH KÈM ẢNH TIMESTAMP & XÁC NHẬN BIÊN BẢN -->
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-display font-extrabold text-base text-navy-900">3. Hình ảnh hiện trạng đóng dấu thời gian</h2>
+                    <p class="text-xs text-slate-500">Bằng chứng pháp lý lưu trữ đồng bộ trên tài khoản cả hai bên</p>
+                  </div>
+                  <button type="button" onclick="captureNewHandoverPhoto()"
+                    class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                    <i data-lucide="camera" class="w-4 h-4"></i>
+                    <span>Chụp / Thêm ảnh hiện trạng</span>
+                  </button>
+                </div>
+
+                <!-- Lưới ảnh đã chụp kèm Timestamp & GPS -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  ${state.photos.map(photo => `
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                      <div class="relative h-36 bg-slate-200">
+                        <img src="${photo.url}" alt="${photo.caption}"
+                          onerror="this.src='https://placehold.co/600x360/DBEAFE/1E3A8A?text=Anh+Nghiem+Thu'"
+                          class="w-full h-full object-cover" />
+                        <span class="absolute top-2 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-xs">
+                          ✓ Timestamp Verified
+                        </span>
+                      </div>
+                      <div class="p-3 space-y-1 flex-1 flex flex-col justify-between">
+                        <p class="text-xs font-bold text-navy-900 line-clamp-2">${photo.caption}</p>
+                        <div class="text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-200/70">
+                          <div>🕒 ${photo.timestamp}</div>
+                          <div>📍 ${photo.gps}</div>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Hộp tổng hợp Biên bản xác nhận 2 bên -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs">
+                  <div class="flex items-center justify-between font-bold text-navy-900">
+                    <span>Tổng hợp Biên bản bàn giao #BB-TT2026-9941</span>
+                    <span class="text-emerald-700">2 bên đồng thuận</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600">
+                    <div>• Phòng: <strong>${room.title.slice(0, 26)}...</strong></div>
+                    <div>• Ghi nhận trầy xước sẵn: <strong>${scratchCount} mục</strong></div>
+                    <div>• Ảnh bằng chứng có GPS: <strong>${state.photos.length} ảnh</strong></div>
+                    <div>• Tiền cọc được bảo vệ: <strong>${formatCurrency(room.rent)}</strong></div>
+                  </div>
+                </div>
+
+                <!-- Nút Hoàn tất & Lưu biên bản bàn giao -->
+                <button type="button" onclick="completeHandoverProcess()"
+                  class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+                  <i data-lucide="badge-check" class="w-5 h-5"></i>
+                  <span>Hoàn tất & Lưu biên bản bàn giao</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleAssetStatus(id) {
+      const cycle = ["Mới", "Hoạt động tốt", "Trầy xước sẵn"];
+      const target = state.assets.find(a => a.id === id);
+      if (!target) return;
+      target.status = cycle[(cycle.indexOf(target.status) + 1) % cycle.length];
+      notify(`Đã cập nhật "${target.name}" → ${target.status}`);
+      render();
+    }
+
+    function captureNewHandoverPhoto() {
+      const extraSamples = [
+        {
+          caption: "Chỉ số công tơ điện bàn giao ban đầu: 01428.5 kWh",
+          url: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          caption: "Hiện trạng khóa cửa chính & hệ thống đèn chiếu sáng",
+          url: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+        },
+        {
+          caption: "Kiểm tra khu vực bàn học & ổ cắm điện âm tường",
+          url: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=600&q=80"
+        }
+      ];
+      const pick = extraSamples[(state.photos.length - 2 + extraSamples.length) % extraSamples.length];
+      const now = new Date();
+      const stamp = `02/12/2026 • ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+
+      state.photos.push({
+        id: Date.now(),
+        caption: pick.caption,
+        timestamp: stamp,
+        gps: getCurrentRoom().gps,
+        url: pick.url
+      });
+      notify("Đã chụp ảnh hiện trạng & tự động đóng dấu Timestamp + GPS!");
+      render();
+    }
+
+    function completeHandoverProcess() {
+      state.handoverCompleted = true;
+      const room = getCurrentRoom();
+      openModal(`
+        <div class="p-7 text-center space-y-4">
+          <div class="w-16 h-16 rounded-3xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+            <i data-lucide="badge-check" class="w-9 h-9"></i>
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-display font-extrabold text-xl text-navy-900">Giao dịch thuê trọ an toàn đã hoàn tất!</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+              Hợp đồng chuẩn hóa và Biên bản nghiệm thu bàn giao có dấu thời gian đã được lưu trữ đồng bộ cho cả <strong>${state.tenantName}</strong> và chủ trọ <strong>${room.landlordName}</strong>.
+            </p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left text-xs space-y-1.5 text-slate-700">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Mã hồ sơ lưu trữ:</span>
+              <span class="font-mono font-bold text-navy-900">TT-2026-8892-COMPLETE</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Số tiền cọc được bảo vệ:</span>
+              <span class="font-bold text-emerald-700">${formatCurrency(room.rent)} (Hoàn 100% khi báo trước 30 ngày)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Bằng chứng hiện trạng:</span>
+              <span class="font-bold text-navy-900">${state.photos.length} ảnh có Timestamp & GPS</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-3 pt-2">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+              Tiếp tục xem biên bản
+            </button>
+            <button onclick="closeModal(); goToStep(1);" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-blue-600 text-white text-xs font-bold transition">
+              Trở về màn hình đầu
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // MODAL CẨM NANG 5 BƯỚC TỰ VỆ (MỞ TỪ HEADER)
+    // =========================================================================
+    function openSafetyHandbookModal() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i data-lucide="shield-alert" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-display font-extrabold text-base text-navy-900">Cẩm nang 5 bước tự vệ trước khi chuyển cọc</h3>
+                <p class="text-[11px] text-slate-500">Giải pháp bảo vệ tài chính dành riêng cho sinh viên thuê trọ</p>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong>1. Tuyệt đối không chuyển cọc giữ chỗ online:</strong> Chỉ giao tiền sau khi đã đến xem phòng thực tế và đối chiếu với Video 1 cú máy.
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong>2. Kiểm tra trùng khớp tên người nhận tiền:</strong> Tên tài khoản ngân hàng nhận cọc phải trùng 100% với tên Chủ trọ đã xác thực eKYC.
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong>3. Kích hoạt Khóa bảng giá (Price-Lock Snapshot):</strong> Cố định tiền phòng, giá điện, nước, wifi, gửi xe trước khi ký.
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <strong>4. Sử dụng Hợp đồng thuê trọ chuẩn hóa:</strong> Đảm bảo có điều khoản hoàn trả 100% tiền cọc và thời hạn báo trước rõ ràng (30 ngày).
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+              <strong>5. Lập Biên bản nghiệm thu bằng hình ảnh:</strong> Chụp ảnh toàn bộ thiết bị, vết trầy xước sẵn có gắn dấu thời gian ngay lúc nhận chìa khóa.
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-bold">
+              Tôi đã nắm rõ
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // HÀM RENDER TỔNG
+    // =========================================================================
+    function render() {
+      renderSteppers();
+      const container = document.getElementById("appContainer");
+      if (!container) return;
+
+      switch (state.step) {
+        case 1:
+          container.innerHTML = renderStep1();
+          break;
+        case 2:
+          container.innerHTML = renderStep2();
+          break;
+        case 3:
+          container.innerHTML = renderStep3();
+          break;
+        case 4:
+          container.innerHTML = renderStep4();
+          break;
+        case 5:
+          container.innerHTML = renderStep5();
+          break;
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      render();
+    });
+  </script>
+</body>
+</html>
